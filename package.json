@@ -1,0 +1,41 @@
+{
+  "name": "magpie-plugin-openlist",
+  "version": "0.1.0",
+  "description": "在 Magpie 插件宿主中启动 OpenList，使用官方浏览器界面",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Timor88/magpie-plugin-openlist.git"
+  },
+  "homepage": "https://github.com/Timor88/magpie-plugin-openlist#readme",
+  "bugs": {
+    "url": "https://github.com/Timor88/magpie-plugin-openlist/issues"
+  },
+  "type": "module",
+  "main": "./src/plugin.js",
+  "exports": {
+    ".": "./src/plugin.js",
+    "./server": "./src/plugin.js"
+  },
+  "keywords": [
+    "magpie-plugin",
+    "opencode-plugin",
+    "openlist"
+  ],
+  "magpie": {
+    "name": "OpenList",
+    "summary": {
+      "zh": "在本机运行 OpenList，在浏览器访问官方 Web UI，默认端口 5244。",
+      "en": "Run OpenList locally and use its official Web UI in your browser on port 5244 by default."
+    },
+    "options": {
+      "port": 5244,
+      "openBrowser": false
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "release": "npm run build && node scripts/release.mjs"
+  }
+}
